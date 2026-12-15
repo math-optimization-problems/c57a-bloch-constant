@@ -1,25 +1,24 @@
-# Classical Bloch Constant Lower Bound (`C_57a`)
+# A Lower Bound for Bloch's Constant (`C_{57a}`)
 
-Lean 4.36.0 (`Mathlib v4.36.0`) formalization proving `C57a.c57a_bloch_lower_bound`: the classical Bloch constant satisfies
+We prove in Lean 4 that the classical Bloch constant (`teorth/optimizationproblems` entry [`57a`](https://teorth.github.io/optimizationproblems/constants/57a.html)) satisfies
 
-$$C_{57a} \ge \frac{452015}{1000000} = 0.452015 > \frac{\sqrt{3}}{4} + \frac{19}{1000},$$
+$$C_{57a} \ge \frac{452015}{1000000} = 0.452015 > \frac{\sqrt{3}}{4} + \frac{19}{1000}.$$
 
-and every holomorphic function $F : \mathbb{D} \to \mathbb{C}$ normalized by $F'(0) = 1$ contains a schlicht open disk of every radius $R < 452015 / 1000000$ ([`teorth/optimizationproblems` constant `57a`](https://teorth.github.io/optimizationproblems/constants/57a.html)), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry` in proofs and zero `native_decide`.
+In [`lower-bound-lean/Solution.lean`](lower-bound-lean/Solution.lean), `C57a.c57a_bloch_lower_bound` proves that for every holomorphic function $F : \mathbb{D} \to \mathbb{C}$ with $F'(0) = 1$ and every $0 < R < 452015/1000000$, there exists an open set $U \subseteq \mathbb{D}$ on which $F$ is injective with an open disk of radius $R$ contained in $F(U)$ (equivalent to mapping a subdomain univalently onto that disk; see `lower-bound-lean/formalization.yaml` `fidelity`).
 
-## Provenance & Comparison Benchmarks
+## Prior Work and Method
 
-- **Adapted mathematical framework**: Adapts the Ahlfors–Landau normalization and Bonk (1990) ([doi:10.1090/s0002-9939-1990-0979048-8](https://doi.org/10.1090/s0002-9939-1990-0979048-8)) distortion theorem. Prior lower-bound benchmarks include Chen and Gauthier (1996, `[CG1996]`, [doi:10.1007/bf02787110](https://doi.org/10.1007/bf02787110)) and Wikström (2026, `[W2026a]`, [arXiv:2608.17660](https://arxiv.org/abs/2608.17660), candidate bound $0.448312701^*$).
-- **Newly certified contribution**: Formalizes the complex-analytic reduction and a 13-shard fixed-point kernel certificate (`10` dual coefficient caps, `14` cap-pruned boxes, `223` tilted radial minorants, `137` circle-arc leaves) at scales `Q = 2^36` and `S = 2^52` inside Lean 4.36.0 + Mathlib, certifying $C_{57a} \ge 0.452015$.
-
-## Repository Layout
-
-- [`lower-bound-lean/`](lower-bound-lean/) — Complete Lean 4.36.0 formalization (`Challenge.lean`, `Solution.lean`, `AxiomAudit.lean`, `Bloch/*.lean`, `Bloch/Shards/*.lean`, `formalization.yaml`, `comparator.json`, `lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, `SHA256SUMS.txt`). See [`lower-bound-lean/README.md`](lower-bound-lean/README.md) for the full proof architecture, verification tactics, and scope/limitations.
-- `LICENSE` — Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (`CC-BY-NC-SA-4.0`).
+- **Analytic framework**: Landau's reduction to Bloch-normalized functions $G$ (satisfying $G(0) = 0$, $G'(0) = 1$, and $(1-|z|^2)|G'(z)| \le 1$), Bonk's (1990) argument ([doi:10.1090/s0002-9939-1990-0979048-8](https://doi.org/10.1090/s0002-9939-1990-0979048-8)) giving $\operatorname{Re} G'(z) > 0$ on $|z| < 1/\sqrt{3}$, and Noshiro–Warschawski univalence.
+- **Selected prior lower bounds**: Chen and Gauthier (1996, [doi:10.1007/bf02787110](https://doi.org/10.1007/bf02787110)), Wikström (2026, [arXiv:2608.17660](https://arxiv.org/abs/2608.17660), $\sqrt{3}/4 + 0.0153 = 0.448312701892\ldots^*$), and the December 2026 multi-radius Lean report `iis:2612.01256` ($0.44841271$, unreviewed). See [`lower-bound-lean/README.md`](lower-bound-lean/README.md) for verification-status conventions and links.
+- **Certificate**: As in Wikström (2026), we use affine minorants over coefficient boxes; here a fixed-radius ($1/\sqrt{3}$) integer certificate at scales $Q = 2^{36}$ and $S = 2^{52}$ is checked in the Lean 4.36.0 kernel via `decide +kernel`, `decide`, and `rfl`. See [`lower-bound-lean/README.md`](lower-bound-lean/README.md) for the proof outline, certificate summary, and verification scope.
 
 ## Building
 
+Toolchain: Lean 4.36.0 (`Mathlib v4.36.0`).
+
 ```bash
 cd lower-bound-lean
+lake exe cache get
 lake build
 ```
 
@@ -31,4 +30,4 @@ Prepared with AI assistance.
 
 ## License
 
-This repository is licensed under [CC-BY-NC-SA-4.0](LICENSE) (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International).
+Copyright (c) 2026 G. Du. This repository is licensed under [CC-BY-NC-SA-4.0](LICENSE) (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International).

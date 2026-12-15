@@ -2,20 +2,15 @@
 version: "v0.4"
 
 project:
-  name: "Lower Bound C_57a >= 452015 / 1000000 on the Classical Bloch Constant"
+  name: "A Lower Bound of 0.452015 for Bloch's Constant"
   description: >-
-    Self-contained Lean 4.36.0 + Mathlib v4.36.0 formalization establishing the
-    unconditional lower bound C_57a >= 452015 / 1000000 = 0.452015 >
-    sqrt(3) / 4 + 19 / 1000 on the classical Bloch constant for holomorphic
-    functions on the unit disk with F'(0) = 1. Adapts the Ahlfors-Landau
-    normalization and Bonk (1990) distortion framework into a kernel-verified
-    plain-List integer fixed-point certificate (scales Q = 2^36 and S = 2^52)
-    combining Noshiro-Warschawski univalence, 10 dual coefficient caps, 223
-    tilted radial minorants, 14 cap-pruned boxes, and 137 arc-covered leaves
-    covering [-1, 0] x [0, 331/100]^2 across 13 balanced shards, improving the
-    prior lower bound of Wikstrom (2026, arXiv:2608.17660, sqrt(3) / 4 + 0.0153
-    approx. 0.448312701*). Verified under standard axioms [propext, Classical.choice,
-    Quot.sound] without native_decide.
+    We prove in Lean 4 that the classical Bloch constant satisfies
+    C_{57a} >= 452015 / 1000000 = 0.452015 > sqrt(3) / 4 + 19 / 1000
+    (teorth/optimizationproblems entry 57a). The analytic part combines
+    Landau's reduction to Bloch-normalized functions with the Re F'(z) > 0
+    consequence of Bonk (1990) on |z| < 1/sqrt(3) and Noshiro-Warschawski
+    univalence. The finite part checks an integer fixed-point certificate of
+    dual coefficient caps, affine radial minorants, and a circle-arc cover.
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -40,36 +35,50 @@ sources:
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Substantive upstream source establishing the distortion theorem for
-      normalized Bloch functions and the lower bound B > sqrt(3)/4 + 10^-14.
-      This formalization proves Ahlfors-Landau normalization and Bonk's
-      distortion theorem in Mathlib (Bloch.Analysis), and extends them with a
-      newly constructed and Lean-kernel-verified fixed-point dual-cap, tilted
-      radial minorant, and 13-shard circle-arc covering certificate proving
-      B >= 452015 / 1000000 = 0.452015.
+      Bonk proves a sharp distortion theorem for normalized Bloch functions and
+      C_{57a} > sqrt(3)/4 + 10^-14. Bloch.Analysis proves the Re F'(z) > 0
+      consequence of Bonk's argument on |z| < 1/sqrt(3) (bonk_re_deriv_pos) to
+      obtain Noshiro-Warschawski univalence.
   - title: "On Bloch's constant"
     authors:
       - "Huaihui Chen"
       - "Paul M. Gauthier"
     id: "doi:10.1007/bf02787110"
     type: "paper"
-    location: "Journal d'Analyse Mathematique 69 (1996), 275-291"
+    location: "Journal d'Analyse Mathématique 69 (1996), 275-291"
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Classical published lower bound B > sqrt(3) / 4 + 2 * 10^-4 ([CG1996]).
+      Bhowmik and Sen (2023, section 1) attribute B > sqrt(3)/4 + 2*10^-4 to
+      Chen and Gauthier (1996); Wikström (2026, p. 1) records the corresponding
+      non-strict inequality (note: the Springer abstract prints 2*10^-14).
   - title: "An improved lower bound for Bloch's constant"
     authors:
-      - "Frank Wikstrom"
+      - "Frank Wikström"
     id: "arxiv:2608.17660"
     type: "paper"
     location: "https://arxiv.org/abs/2608.17660"
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Prior interval-arithmetic lower bound sqrt(3) / 4 + 0.0153 = 0.448312701*
-      ([W2026a] on teorth/optimizationproblems constant 57a).
-  - title: "Uber die Blochsche Konstante"
+      Interval-arithmetic lower bound C_{57a} >= sqrt(3) / 4 + 0.0153 =
+      0.448312701892...* ([W2026a], listed as minimally verified by the
+      catalogue). Both proofs use affine minorants over coefficient boxes.
+  - title: "Certified multi-radius lower bound B >= 44841271 / 100000000 (0.44841271) for Bloch's constant"
+    authors:
+      - "truth-mines"
+      - "tomato414941"
+      - "Toru Tanaka"
+    id: "https://isitsolved.com/journal/2612.01256/certified-multi-radius-lower-bound-b-44841271-100000000"
+    type: "other"
+    location: "https://isitsolved.com/journal/2612.01256/certified-multi-radius-lower-bound-b-44841271-100000000"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Unreviewed December 2026 multi-radius report (iis:2612.01256; platform
+      lists truth-mines as an automated contributor) giving C_{57a} >= 0.44841271;
+      its Lean formalization passed the public build check (receipt eae18fface02).
+  - title: "Über die Blochsche Konstante"
     authors:
       - "Lars V. Ahlfors"
       - "Helmut Grunsky"
@@ -79,8 +88,8 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Classical upper bound ~0.47186165 and extremal conjecture for Bloch's
-      constant ([AG1937]).
+      Ahlfors and Grunsky obtained the upper bound 0.47186165345... and
+      conjectured equality ([AG1937]).
   - title: "Improved Bloch and Landau constants for meromorphic functions"
     authors:
       - "Bappaditya Bhowmik"
@@ -91,7 +100,7 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Survey definitions and bounds for Bloch and Landau constants ([BS2023]).
+      Section 1 gives the classical definitions and historical bounds ([BS2023]).
   - title: "The Bloch constant is strictly smaller than the Ahlfors-Grunsky value"
     authors:
       - "Teng Zhang"
@@ -121,13 +130,13 @@ sources:
     location: "https://github.com/teorth/optimizationproblems/blob/main/constants/57a.md"
     relationship: "background"
     note: >-
-      Public problem table defining C_57a and tracking lower and upper bounds.
+      Definition and recorded bounds for C_{57a}, accessed December 2026.
 
 status:
   scope: >-
-    Complete formal proof of C57a.c57a_bloch_lower_bound on Mathlib v4.36.0
-    using only [propext, Classical.choice, Quot.sound], with no sorry in the
-    proof development (excluding the Comparator placeholder in Challenge.lean).
+    Covers the lower bound C_{57a} >= 452015/1000000 and all radii strictly
+    below it in Solution.lean. sorry_count counts Solution.lean and its
+    dependencies only; the only placeholder sorry is in Challenge.lean.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -148,26 +157,27 @@ automation:
   methods:
     - method: "agent"
       prompting_notes: >-
-        Offline numerical search constructed the dual coefficient caps,
-        tilted radial minorants, and box-cover witnesses outside Lean;
-        separately, AI-assisted Lean 4.36.0 formalization and tactic synthesis
-        built the complex-analysis proofs, fixed-point interval verifier
-        soundness, and 13-shard kernel certificate assembly (using decide +kernel,
-        decide, norm_num, ring, positivity, linarith, nlinarith, field_simp,
-        simp, and omega).
+        Offline numerical search produced the dual coefficient caps, affine
+        radial minorants, and box-cover witnesses (search scripts not included).
+        AI assisted the Lean 4.36.0 complex-analysis proofs, soundness proofs
+        for the integer computations, and verification of the certificate data.
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/truth-mines/bloch-constant-lower-bound/tree/24658abb7fa1845a88efe8856f1c9f7f659114b5"
+    relationship: "other"
+    note: >-
+      Lean formalization for the December 2026 report iis:2612.01256
+      (C_{57a} >= 0.44841271, multi-radius certificate; passed public build
+      receipt eae18fface02, unreviewed). The present repository uses a
+      fixed-radius (1/sqrt(3)) certificate for C_{57a} >= 0.452015.
 
 fidelity:
-  divergences: >-
-    Formalizes the classical Bloch constant B = inf { blochRadius F : F
-    holomorphic on Metric.ball 0 1, deriv F 0 = 1 } directly in Mathlib using
-    HasSchlichtDisk and ENNReal-valued supremum radius. Limitation: the proved
-    lower bound C_57a >= 452015 / 1000000 = 0.452015 does not determine the
-    exact value of the Bloch constant.
+  divergences: |
+    Compared to the informal definition of C_{57a} on teorth/optimizationproblems constants/57a.md:
+    (1) Functions are total maps F : C -> C required to be DifferentiableOn C F (Metric.ball 0 1) with deriv F 0 = 1 (matching |F'(0)| = 1 up to range rotation).
+    (2) HasSchlichtDisk F R asks for an open set U subset Metric.ball 0 1 on which F is injective with Metric.ball c R subset F '' U (for R > 0, V = U intersect F^-1(Metric.ball c R) is a connected open subdomain mapped univalently onto Metric.ball c R by the open mapping property of injective holomorphic maps).
+    (3) blochRadius is an ENNReal supremum; blochConst applies ENNReal.toReal to the infimum of these radii. The identity map shows that this infimum is finite (<= 1), preventing ENNReal.toReal from collapsing infinity to 0.
+    (4) The third conjunct covers all R < 452015/1000000: nonpositive R is satisfied trivially by the empty set, and strict inequality R < 452015/1000000 comes from Landau rescaling.
 
 review:
   status: "unreviewed"
-  notes: >-
-    Machine-checked in Lean 4.36.0 under standard axioms only; no independent
-    human or third-party referee report accompanies this formalization.
